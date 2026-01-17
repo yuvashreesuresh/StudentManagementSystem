@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'main.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+{% endblock %}
+{% block content %}
+<h1>Student Details</h1><br>
+<center>
+<form action="" method="POST">
+    {% csrf_token %}
+    <label for="">Search</label>
+    <input type="text" name="s">
+    <button>Submit</button>
+</form>
+</center>
+{% for i in a %}
+<h3>Name: {{i.name}}</h3>
+<h3>Course: {{i.course}}</h3>
+<h3>Percentage: {{i.percentage}}</h3>
+<center>
+<form action="{% url 'delete' i.id %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button class="btn">Delete</button>
+</form>
+<form action="{% url 'update' i.id %}" method="get" style="display:inline;">
+    <button class="btn">Update</button>
+</form>
+</center>
+<br><br>
+
+{% endfor %}
+{% endblock %}
+</html>

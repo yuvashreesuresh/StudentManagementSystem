@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'main.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+{% endblock %}
+{% block content %}
+<h1>Update Details</h1>
+<center>
+    <form action="" method="POST">
+        {% csrf_token %}
+        <label for="">Name:</label>
+        <input type="text" name="name"><br><br>
+        <label for="">Course:</label>
+        <input type="text" name="course"><br><br>
+        <label for="">Percentage:</label>
+        <input type="text" name="percentage"><br><br>
+        <button>Submit</button>
+    </form>
+</center>
+{% endblock %}
+</html>
